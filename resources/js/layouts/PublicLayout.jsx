@@ -1,15 +1,22 @@
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
 
 export default function PublicLayout({ children }) {
-    const [menuOpen, setMenuOpen] = useState(false);
-    const { theme, toggleTheme } = useContext(ThemeContext);
+    const [menuOpen, setMenuOpen]   = useState(false);
+    const [scrolled, setScrolled]   = useState(false);
+    const { theme, toggleTheme }    = useContext(ThemeContext);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     return (
         <>
-            <nav className="public-nav">
+            <nav className={`public-nav${scrolled ? ' scrolled' : ''}`}>
                 <div className="nav-container">
                     <Link to="/" className="nav-brand">
                         <span className="brand-icon">⚡</span>
